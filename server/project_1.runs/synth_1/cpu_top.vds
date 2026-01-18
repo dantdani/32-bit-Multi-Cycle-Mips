@@ -1,0 +1,786 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Fri Nov 21 02:16:27 2025
+# Process ID: 1351104
+# Current directory: /home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.runs/synth_1
+# Command line: vivado -log cpu_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source cpu_top.tcl
+# Log file: /home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.runs/synth_1/cpu_top.vds
+# Journal file: /home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.runs/synth_1/vivado.jou
+# Running On: sec-academic-1.int.seas.harvard.edu, OS: Linux, CPU Frequency: 1200.019 MHz, CPU Physical cores: 29, Host memory: 539830 MB
+#-----------------------------------------------------------
+source cpu_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2000.070 ; gain = 86.992 ; free physical = 207283 ; free virtual = 358091
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.srcs'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.ip_user_files'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/software/xilinx-tools-2022/Vivado/2022.2/data/ip'.
+Command: read_checkpoint -auto_incremental -incremental /home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.srcs/utils_1/imports/synth_1/cpu_top.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from /home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.srcs/utils_1/imports/synth_1/cpu_top.dcp for incremental synthesis
+INFO: [Vivado 12-7989] Please ensure there are no constraint changes
+Command: synth_design -top cpu_top -part xc7a75tfgg484-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a75t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a75t'
+INFO: [Device 21-403] Loading part xc7a75tfgg484-1
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 1352122
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [/software/xilinx-tools-2022/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+CRITICAL WARNING: [Synth 8-9339] data object 'next_PC' is already declared [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu.sv:111]
+INFO: [Synth 8-6826] previous declaration of 'next_PC' is from here [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu.sv:31]
+CRITICAL WARNING: [Synth 8-11152] second declaration of 'next_PC' is ignored [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu.sv:111]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 2737.809 ; gain = 379.730 ; free physical = 206232 ; free virtual = 357038
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1938.597; parent = 1814.601; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3741.441; parent = 2746.719; children = 994.723
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'cpu_top' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu_top.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'CLK_DIV_OK' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/CLK_DIV.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'CLK_DIV_OK' (0#1) [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/CLK_DIV.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'blk_mem_gen_0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.runs/synth_1/.Xil/Vivado-1351104-sec-academic-1.int.seas.harvard.edu/realtime/blk_mem_gen_0_stub.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'blk_mem_gen_0' (0#1) [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.runs/synth_1/.Xil/Vivado-1351104-sec-academic-1.int.seas.harvard.edu/realtime/blk_mem_gen_0_stub.v:5]
+WARNING: [Synth 8-689] width (32) of port connection 'addra' does not match port width (11) of module 'blk_mem_gen_0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu_top.sv:204]
+WARNING: [Synth 8-689] width (32) of port connection 'addrb' does not match port width (11) of module 'blk_mem_gen_0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu_top.sv:212]
+INFO: [Synth 8-6157] synthesizing module 'cpu' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'reg_en' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/reg_en.sv:3]
+	Parameter N bound to: 32 - type: integer 
+	Parameter INIT bound to: 32'b00000000010000000000000000000000 
+INFO: [Synth 8-6155] done synthesizing module 'reg_en' (0#1) [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/reg_en.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'reg_en__parameterized0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/reg_en.sv:3]
+	Parameter N bound to: 32 - type: integer 
+	Parameter INIT bound to: 32'b00000000000000000000000000000000 
+INFO: [Synth 8-6155] done synthesizing module 'reg_en__parameterized0' (0#1) [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/reg_en.sv:3]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu.sv:161]
+INFO: [Synth 8-6157] synthesizing module 'reg_file' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/reg_file.sv:3]
+	Parameter DATA_WIDTH bound to: 32 - type: integer 
+	Parameter ADDR_WIDTH bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'reg_file' (0#1) [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/reg_file.sv:3]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu.sv:230]
+INFO: [Synth 8-226] default block is never used [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu.sv:230]
+INFO: [Synth 8-6157] synthesizing module 'alu' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/alu.sv:3]
+	Parameter N bound to: 32 - type: integer 
+INFO: [Synth 8-155] case statement is not full and has no default [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/alu.sv:14]
+INFO: [Synth 8-6155] done synthesizing module 'alu' (0#1) [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/alu.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'reg_en__parameterized1' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/reg_en.sv:3]
+	Parameter N bound to: 32 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'reg_en__parameterized1' (0#1) [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/reg_en.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'control_unit' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.srcs/sources_1/new/control_unit1.sv:17]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.srcs/sources_1/new/control_unit1.sv:115]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.srcs/sources_1/new/control_unit1.sv:202]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.srcs/sources_1/new/control_unit1.sv:240]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.srcs/sources_1/new/control_unit1.sv:284]
+INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.srcs/sources_1/new/control_unit1.sv:17]
+INFO: [Synth 8-6155] done synthesizing module 'cpu' (0#1) [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'okHost' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:10]
+INFO: [Synth 8-6157] synthesizing module 'IOBUF' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:75902]
+INFO: [Synth 8-6155] done synthesizing module 'IOBUF' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:75902]
+INFO: [Synth 8-6157] synthesizing module 'FDRE' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38708]
+INFO: [Synth 8-6155] done synthesizing module 'FDRE' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38708]
+INFO: [Synth 8-6157] synthesizing module 'IBUFG' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:71820]
+INFO: [Synth 8-6155] done synthesizing module 'IBUFG' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:71820]
+INFO: [Synth 8-6157] synthesizing module 'MMCME2_BASE' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79972]
+	Parameter BANDWIDTH bound to: OPTIMIZED - type: string 
+	Parameter CLKFBOUT_MULT_F bound to: 10.000000 - type: double 
+	Parameter CLKFBOUT_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKIN1_PERIOD bound to: 9.920000 - type: double 
+	Parameter CLKOUT0_DIVIDE_F bound to: 10.000000 - type: double 
+	Parameter CLKOUT0_PHASE bound to: 54.000000 - type: double 
+	Parameter DIVCLK_DIVIDE bound to: 1 - type: integer 
+	Parameter REF_JITTER1 bound to: 0.000000 - type: double 
+	Parameter STARTUP_WAIT bound to: FALSE - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'MMCME2_BASE' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79972]
+WARNING: [Synth 8-7071] port 'CLKFBOUTB' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT0B' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT1' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT1B' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT2' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT2B' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT3' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT3B' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT4' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT5' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'CLKOUT6' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7071] port 'PWRDWN' of module 'MMCME2_BASE' is unconnected for instance 'mmcm0' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+WARNING: [Synth 8-7023] instance 'mmcm0' of module 'MMCME2_BASE' has 18 connections declared, but only 6 given [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/OK_library/okLibrary.v:53]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:1082]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:1082]
+INFO: [Synth 8-6157] synthesizing module 'GND' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:39687]
+INFO: [Synth 8-6155] done synthesizing module 'GND' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:39687]
+INFO: [Synth 8-6157] synthesizing module 'VCC' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:135335]
+INFO: [Synth 8-6155] done synthesizing module 'VCC' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:135335]
+INFO: [Synth 8-6157] synthesizing module 'LUT5' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6155] done synthesizing module 'LUT5' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6157] synthesizing module 'LUT6' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT3' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79043]
+INFO: [Synth 8-6155] done synthesizing module 'LUT3' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79043]
+INFO: [Synth 8-6157] synthesizing module 'LUT2' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79005]
+INFO: [Synth 8-6155] done synthesizing module 'LUT2' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79005]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized1' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized1' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT5__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6155] done synthesizing module 'LUT5__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6157] synthesizing module 'LUT5__parameterized1' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6155] done synthesizing module 'LUT5__parameterized1' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6157] synthesizing module 'LUT4' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79085]
+INFO: [Synth 8-6155] done synthesizing module 'LUT4' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79085]
+INFO: [Synth 8-6157] synthesizing module 'LUT3__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79043]
+INFO: [Synth 8-6155] done synthesizing module 'LUT3__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79043]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized2' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized2' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized3' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized3' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT1' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:78971]
+INFO: [Synth 8-6155] done synthesizing module 'LUT1' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:78971]
+INFO: [Synth 8-6157] synthesizing module 'FDSE' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38844]
+INFO: [Synth 8-6155] done synthesizing module 'FDSE' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38844]
+INFO: [Synth 8-6157] synthesizing module 'CARRY4' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'CARRY4' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:1497]
+INFO: [Synth 8-6157] synthesizing module 'LUT5__parameterized2' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6155] done synthesizing module 'LUT5__parameterized2' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6157] synthesizing module 'LUT2__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79005]
+INFO: [Synth 8-6155] done synthesizing module 'LUT2__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79005]
+INFO: [Synth 8-6157] synthesizing module 'LUT2__parameterized1' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79005]
+INFO: [Synth 8-6155] done synthesizing module 'LUT2__parameterized1' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79005]
+INFO: [Synth 8-6157] synthesizing module 'LUT3__parameterized1' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79043]
+INFO: [Synth 8-6155] done synthesizing module 'LUT3__parameterized1' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79043]
+INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79085]
+INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79085]
+INFO: [Synth 8-6157] synthesizing module 'LUT5__parameterized3' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6155] done synthesizing module 'LUT5__parameterized3' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized4' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized4' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT1__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:78971]
+INFO: [Synth 8-6155] done synthesizing module 'LUT1__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:78971]
+INFO: [Synth 8-6157] synthesizing module 'FDPE' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38648]
+INFO: [Synth 8-6155] done synthesizing module 'FDPE' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38648]
+INFO: [Synth 8-6157] synthesizing module 'FDCE' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38492]
+INFO: [Synth 8-6155] done synthesizing module 'FDCE' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38492]
+INFO: [Synth 8-6157] synthesizing module 'RAMB18E1' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:128498]
+INFO: [Synth 8-6155] done synthesizing module 'RAMB18E1' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:128498]
+INFO: [Synth 8-6157] synthesizing module 'FDRE__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38708]
+INFO: [Synth 8-6155] done synthesizing module 'FDRE__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38708]
+INFO: [Synth 8-6157] synthesizing module 'FDPE__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38648]
+INFO: [Synth 8-6155] done synthesizing module 'FDPE__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38648]
+INFO: [Synth 8-6157] synthesizing module 'LUT5__parameterized4' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6155] done synthesizing module 'LUT5__parameterized4' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized5' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized5' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized6' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized6' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized1' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79085]
+INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized1' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79085]
+INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized2' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79085]
+INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized2' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79085]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized7' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized7' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized8' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized8' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized9' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized9' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized10' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized10' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized11' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized11' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT5__parameterized5' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6155] done synthesizing module 'LUT5__parameterized5' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79131]
+INFO: [Synth 8-6157] synthesizing module 'DNA_PORT' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:36967]
+INFO: [Synth 8-6155] done synthesizing module 'DNA_PORT' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:36967]
+INFO: [Synth 8-6157] synthesizing module 'FDCE__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38492]
+INFO: [Synth 8-6155] done synthesizing module 'FDCE__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38492]
+INFO: [Synth 8-6157] synthesizing module 'FDPE__parameterized1' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38648]
+INFO: [Synth 8-6155] done synthesizing module 'FDPE__parameterized1' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38648]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized12' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized12' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized13' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized13' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized14' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized14' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized1' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized1' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized2' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized2' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized3' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized3' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized15' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized15' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized4' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized4' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized16' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized16' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized5' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized5' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized17' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized17' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'RAM128X1S' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:123464]
+INFO: [Synth 8-6155] done synthesizing module 'RAM128X1S' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:123464]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized6' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized6' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized18' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized18' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized7' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized7' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'RAM32M' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:123711]
+INFO: [Synth 8-6155] done synthesizing module 'RAM32M' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:123711]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized8' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized8' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized9' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized9' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized10' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized10' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized11' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized11' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized19' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized19' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized20' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized20' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized12' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized12' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized13' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized13' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized21' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized21' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized14' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized14' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized15' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized15' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized16' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized16' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized22' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized22' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized17' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized17' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized18' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized18' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized19' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized19' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized20' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized20' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized23' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized23' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized24' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized24' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6157] synthesizing module 'LUT6_2__parameterized21' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6_2__parameterized21' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79227]
+INFO: [Synth 8-6157] synthesizing module 'RAMB18E1__parameterized0' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:128498]
+INFO: [Synth 8-6155] done synthesizing module 'RAMB18E1__parameterized0' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:128498]
+INFO: [Synth 8-6157] synthesizing module 'LUT6__parameterized25' [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Common 17-14] Message 'Synth 8-6157' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized25' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized26' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Synth 8-6155] done synthesizing module 'LUT6__parameterized27' (0#1) [/software/xilinx-tools-2022/Vivado/2022.2/scripts/rt/data/unisim_comp.v:79181]
+INFO: [Common 17-14] Message 'Synth 8-6155' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [Synth 8-7071] port 'dna' of module 'okHost' is unconnected for instance 'okHI' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu_top.sv:234]
+WARNING: [Synth 8-7071] port 'dna_valid' of module 'okHost' is unconnected for instance 'okHI' [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu_top.sv:234]
+WARNING: [Synth 8-7023] instance 'okHI' of module 'okHost' has 9 connections declared, but only 7 given [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/source/cpu_top.sv:234]
+	Parameter N bound to: 34 - type: integer 
+WARNING: [Synth 8-7129] Port okHE[112] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[111] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[110] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[109] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[108] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[107] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[106] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[105] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[104] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[103] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[102] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[101] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[100] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[99] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[98] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[97] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[96] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[95] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[94] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[93] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[92] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[91] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[90] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[89] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[88] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[87] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[86] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[85] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[84] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[83] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[82] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[81] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[80] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[79] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[78] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[77] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[76] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[75] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[74] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[73] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[72] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[71] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[70] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[69] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[68] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[67] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[66] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[65] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[64] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[63] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[62] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[61] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[60] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[59] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[58] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[57] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[56] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[55] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[54] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[53] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[52] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[51] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[50] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[49] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[48] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[47] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[46] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[45] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[43] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[42] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[31] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[30] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[29] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[28] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[27] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[26] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[25] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[24] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[23] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[22] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[21] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[20] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[19] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[18] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[17] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[16] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[15] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[14] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[13] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[12] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[11] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[10] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[9] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[8] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[7] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[6] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[5] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[4] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[3] in module okWireOut is either unconnected or has no load
+WARNING: [Synth 8-7129] Port okHE[2] in module okWireOut is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 2843.652 ; gain = 485.574 ; free physical = 206238 ; free virtual = 357047
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1938.597; parent = 1814.601; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3838.379; parent = 2843.656; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 2861.465 ; gain = 503.387 ; free physical = 206235 ; free virtual = 357043
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1938.597; parent = 1814.601; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3856.191; parent = 2861.469; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 2861.465 ; gain = 503.387 ; free physical = 206235 ; free virtual = 357043
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1938.597; parent = 1814.601; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3856.191; parent = 2861.469; children = 994.723
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2867.402 ; gain = 0.000 ; free physical = 206262 ; free virtual = 357070
+INFO: [Netlist 29-17] Analyzing 146 Unisim elements for replacement
+WARNING: [Netlist 29-432] The IBUFG primitive 'okHI/hi_clk_bufg' has been retargeted to an IBUF primitive only. No BUFG will be added. If a global buffer is intended, please instantiate an available global clock primitive from the current architecture.
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.gen/sources_1/ip/blk_mem_gen_0_2/blk_mem_gen_0/blk_mem_gen_0_in_context.xdc] for cell 'memory'
+Finished Parsing XDC File [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.gen/sources_1/ip/blk_mem_gen_0_2/blk_mem_gen_0/blk_mem_gen_0_in_context.xdc] for cell 'memory'
+Parsing XDC File [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc]
+WARNING: [Constraints 18-6211] Setting input delay on a clock pin 'okUH[0]' relative to clock 'okUH0' defined on the same pin is not supported, ignoring it [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:72]
+WARNING: [Constraints 18-6211] Setting input delay on a clock pin 'okUH[0]' relative to clock 'okUH0' defined on the same pin is not supported, ignoring it [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:73]
+WARNING: [Vivado 12-584] No ports matched 'sys_clkp'. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:90]
+WARNING: [Vivado 12-584] No ports matched 'sys_clkp'. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:91]
+WARNING: [Vivado 12-584] No ports matched 'sys_clkn'. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:93]
+WARNING: [Vivado 12-584] No ports matched 'sys_clkn'. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:94]
+WARNING: [Vivado 12-584] No ports matched 'sys_clkp'. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:96]
+WARNING: [Vivado 12-584] No ports matched 'sys_clkp'. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:98]
+INFO: [Timing 38-2] Deriving generated clocks [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:99]
+WARNING: [Vivado 12-627] No clocks matched 'sys_clk'. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:99]
+INFO: [Vivado 12-626] No clocks found. Please use 'create_clock' or 'create_generated_clock' command to create clocks. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:99]
+CRITICAL WARNING: [Vivado 12-4739] set_clock_groups:No valid object(s) found for '-group [get_clocks sys_clk]'. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:99]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+CRITICAL WARNING: [Vivado 12-4739] set_clock_groups:No valid object(s) found for '-group '. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:99]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+WARNING: [Vivado 12-180] No cells matched 'la_inst/la_buf_inst*'. [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc:113]
+Finished Parsing XDC File [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc]
+WARNING: [Project 1-498] One or more constraints failed evaluation while reading constraint file [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc] and the design contains unresolved black boxes. These constraints will be read post-synthesis (as long as their source constraint file is marked as used_in_implementation) and should be applied correctly then. You should review the constraints listed in the file [.Xil/cpu_top_propImpl.xdc] and check the run log file to verify that these constraints were correctly applied.
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/constraints/XEM7310.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/cpu_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/cpu_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3015.215 ; gain = 0.000 ; free physical = 206214 ; free virtual = 357022
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 97 instances were transformed.
+  IBUFG => IBUF: 1 instance 
+  IOBUF => IOBUF (IBUF, OBUFT): 33 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 50 instances
+  MMCME2_BASE => MMCME2_ADV: 1 instance 
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 8 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 4 instances
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3015.215 ; gain = 0.000 ; free physical = 206207 ; free virtual = 357015
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'memory' at clock pin 'clka' is different from the actual clock period '9.920', this can lead to different synthesis results.
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [/software/xilinx-tools-2022/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206275 ; free virtual = 357083
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1938.597; parent = 1814.601; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a75tfgg484-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206275 ; free virtual = 357083
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1938.597; parent = 1814.601; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for memory. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206275 ; free virtual = 357083
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1938.597; parent = 1814.601; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'control_unit'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    S_IF |                             0000 |                             0000
+                    S_ID |                             0001 |                             0001
+                  S_EX_R |                             0010 |                             0010
+                  S_WB_R |                             0011 |                             0011
+                  S_EX_I |                             0100 |                             0100
+                  S_WB_I |                             0101 |                             0101
+              S_MEM_ADDR |                             0110 |                             0110
+                S_MEM_RD |                             0111 |                             0111
+                S_MEM_WB |                             1000 |                             1000
+                S_MEM_WR |                             1001 |                             1001
+           S_BRANCH_ADDR |                             1010 |                             1010
+                S_BRANCH |                             1011 |                             1011
+                  S_JUMP |                             1100 |                             1100
+                   S_JAL |                             1101 |                             1101
+                    S_JR |                             1110 |                             1110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'control_unit'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206282 ; free virtual = 357091
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1938.597; parent = 1814.601; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 180 (col length:80)
+BRAMs: 210 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-3332] Sequential element (l008c72ad3b3ec61be52cde84a395c4fa_reg) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (la85eaf42c58af45585f858cdefb86492_reg) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[0]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[10]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[11]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[12]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[13]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[14]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[15]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[16]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[17]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[18]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[19]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[1]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[20]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[21]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[22]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[23]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[24]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[25]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[26]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[27]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[28]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[29]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[2]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[30]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[31]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[3]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[4]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[5]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[6]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[7]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[8]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lbb5e4c7a1ee012efa72f8a060e42e0e9_reg[9]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[0]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[10]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[11]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[12]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[13]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[14]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[15]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[16]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[17]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[18]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[19]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[1]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[20]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[21]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[22]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[23]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[24]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[25]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[26]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[27]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[28]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[29]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[2]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[30]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[31]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[3]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[4]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[5]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[6]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[7]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[8]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ld53bc82cafe43594f651cb14d090c4f9_reg[9]) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (lf38b0951701b1c1d5bc7a746e996b3c6_reg) is unused and will be removed from module okCore.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[10]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[11]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[12]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[13]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[14]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[15]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[16]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[17]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[18]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[19]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[1]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[20]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[21]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[22]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[23]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[24]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[25]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[26]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[27]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[28]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[29]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[2]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[30]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[31]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[3]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[4]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[5]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[6]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[7]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[8]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (ep_trigger_reg[9]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (eptrig_reg[10]) is unused and will be removed from module okTriggerIn.
+WARNING: [Synth 8-3332] Sequential element (eptrig_reg[11]) is unused and will be removed from module okTriggerIn.
+INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206350 ; free virtual = 357167
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1974.462; parent = 1850.497; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:36 ; elapsed = 00:00:38 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206275 ; free virtual = 357092
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2047.985; parent = 1924.021; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:37 ; elapsed = 00:00:39 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206273 ; free virtual = 357089
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2051.876; parent = 1927.911; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:39 ; elapsed = 00:00:42 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206239 ; free virtual = 357057
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2053.747; parent = 1929.782; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:44 ; elapsed = 00:00:47 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206283 ; free virtual = 357101
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2053.747; parent = 1929.782; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:44 ; elapsed = 00:00:47 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206283 ; free virtual = 357100
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2053.747; parent = 1929.782; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:44 ; elapsed = 00:00:47 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206283 ; free virtual = 357100
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2053.747; parent = 1929.782; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:44 ; elapsed = 00:00:47 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206284 ; free virtual = 357101
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2053.747; parent = 1929.782; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:44 ; elapsed = 00:00:47 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206286 ; free virtual = 357103
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2053.747; parent = 1929.782; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:44 ; elapsed = 00:00:48 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206288 ; free virtual = 357105
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2053.747; parent = 1929.782; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------+----------+
+|      |BlackBox name |Instances |
++------+--------------+----------+
+|1     |blk_mem_gen_0 |         1|
++------+--------------+----------+
+
+Report Cell Usage: 
++------+------------+------+
+|      |Cell        |Count |
++------+------------+------+
+|1     |blk_mem_gen |     1|
+|2     |BUFG        |     3|
+|3     |CARRY4      |    80|
+|4     |DNA_PORT    |     1|
+|5     |LUT1        |    81|
+|6     |LUT2        |    83|
+|7     |LUT3        |   134|
+|8     |LUT4        |  1361|
+|9     |LUT5        |   389|
+|10    |LUT6        |  1687|
+|12    |MMCME2_BASE |     1|
+|13    |MUXF7       |   258|
+|14    |RAM128X1S   |     8|
+|15    |RAM32M      |     4|
+|16    |RAMB18E1    |     2|
+|18    |RAMB36E1    |     1|
+|19    |FDCE        |   359|
+|20    |FDPE        |    38|
+|21    |FDRE        |  2706|
+|22    |FDSE        |    22|
+|23    |IBUF        |     4|
+|24    |IBUFG       |     1|
+|25    |IOBUF       |    33|
+|26    |OBUF        |     3|
+|27    |OBUFT       |     8|
++------+------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:44 ; elapsed = 00:00:48 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206288 ; free virtual = 357105
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2053.747; parent = 1929.782; children = 123.996
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3977.926; parent = 2983.203; children = 994.723
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1121 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:41 ; elapsed = 00:00:45 . Memory (MB): peak = 3015.215 ; gain = 503.387 ; free physical = 206327 ; free virtual = 357144
+Synthesis Optimization Complete : Time (s): cpu = 00:00:44 ; elapsed = 00:00:48 . Memory (MB): peak = 3015.215 ; gain = 657.137 ; free physical = 206327 ; free virtual = 357144
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3015.215 ; gain = 0.000 ; free physical = 206446 ; free virtual = 357263
+INFO: [Netlist 29-17] Analyzing 438 Unisim elements for replacement
+WARNING: [Netlist 29-432] The IBUFG primitive 'okHI/hi_clk_bufg' has been retargeted to an IBUF primitive only. No BUFG will be added. If a global buffer is intended, please instantiate an available global clock primitive from the current architecture.
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3015.215 ; gain = 0.000 ; free physical = 206390 ; free virtual = 357207
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 97 instances were transformed.
+  IBUFG => IBUF: 1 instance 
+  IOBUF => IOBUF (IBUF, OBUFT): 33 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 50 instances
+  MMCME2_BASE => MMCME2_ADV: 1 instance 
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 8 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 4 instances
+
+Synth Design complete, checksum: 8b9d5933
+INFO: [Common 17-83] Releasing license: Synthesis
+246 Infos, 233 Warnings, 4 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:53 ; elapsed = 00:00:54 . Memory (MB): peak = 3015.215 ; gain = 982.426 ; free physical = 206549 ; free virtual = 357366
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+INFO: [Common 17-1381] The checkpoint '/home/dandidesta/cs1410_lab/lab4_updated/lab4_server/project_1.runs/synth_1/cpu_top.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file cpu_top_utilization_synth.rpt -pb cpu_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Fri Nov 21 02:17:34 2025...

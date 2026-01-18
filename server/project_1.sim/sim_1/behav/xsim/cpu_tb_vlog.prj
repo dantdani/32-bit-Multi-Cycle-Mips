@@ -1,0 +1,15 @@
+# compile verilog/system verilog design source files
+sv xil_defaultlib  --include "../../../../source" \
+"../../../../source/alu.sv" \
+"../../../../project_1.srcs/sources_1/new/control_unit1.sv" \
+"../../../../source/cpu.sv" \
+"../../../../source/reg_en.sv" \
+"../../../../source/reg_file.sv" \
+"../../../../source/rw_ram.sv" \
+"../../../../tb/cpu_tb.sv" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
