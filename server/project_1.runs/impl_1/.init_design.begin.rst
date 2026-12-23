@@ -1,5 +1,0 @@
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command=".planAhead." Owner="dandidesta" Host="sec-academic-1.int.seas.harvard.edu" Pid="1355056">
-    </Process>
-</ProcessHandle>

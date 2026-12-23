@@ -1,50 +1,93 @@
-# MIPS32 Multicycle CPU (FPGA-Ready)
+# MIPS32 Multicycle CPU (SystemVerilog)
 
-## Overview
-This project implements a 32-bit multicycle MIPS CPU, featuring a complete control finite state machine (FSM), datapath, and memory interface. It is designed for understanding processor architecture and is synthesis-ready for FPGA deployment.
+A 32-bit multicycle MIPS processor written in SystemVerilog, with its own assembler and a test suite that checks the RTL against a reference model. It targets the Opal Kelly XEM7310 (Xilinx Artix-7).
 
-## Features
-- **32-bit Architecture**: Full 32-bit data paths and registers.
-- **Multicycle Execution**: Instructions are broken down into multiple clock cycles (Fetch, Decode, Execute, Memory, Writeback).
-- **Supported Instructions**: 
-    - Arithmetic: `add`, `sub`, `addi`, `addu`, `subu`, `addiu`
-    - Logical: `and`, `or`, `xor`, `nor`, `andi`, `ori`, `xori`
-    - Shift: `sll`, `srl`, `sra`
-    - Comparison: `slt`, `slti`
-    - Branch/Jump: `beq`, `bne`, `j`, `jal`, `jr`
-    - Memory: `lw`, `sw`
-- **FPGA Integration**: Includes modules for interfacing with FPGA IO (LEDs, 7-segment displays, switches).
-- **Tooling**: Includes a custom assembler and client utilities for memory initialization.
+Built by Dandi Desta for CS 1410 (Computing Hardware) at Harvard, Fall 2025.
 
-## Repo Structure
-- `rtl/`: SystemVerilog/Verilog source code for the CPU, datapath, and control unit.
-- `tb/`: Testbenches for verification of individual modules and the full top-level CPU.
-- `assembler/`: Python/C based assembler to convert MIPS assembly to machine code.
-- `fpga/`: Constraint files (.xdc) and top-level wrappers for FPGA synthesis.
-- `client/`: Host-side scripts/utilities for communicating with the FPGA implementation.
-- `tests/`: Assembly programs, golden output vectors, and regression test scripts.
-- `docs/`: Design notes and diagrams.
+## Design
 
-## Build & Run
+- **Multicycle datapath** with one shared memory port for instructions and data, and separate IR, MDR, A, B and ALUOut registers.
+- **15-state control FSM.** Each instruction uses only the states it needs, so it takes 3 to 5 cycles.
+- **22 instructions**, all covered by the tests.
 
-### Simulation
-To ignore specific instructions for running the simulation, assume a standard Verilog simulator (like ModelSim or Vivado Simulator) is used.
-1. Compile the sources in `rtl/` and the desired testbench in `tb/`.
-2. Run the simulation.
+| Type | Instructions | Cycles |
+| --- | --- | --- |
+| Register ALU | `add` `sub` `and` `or` `xor` `nor` `slt` | 4 |
+| Shift | `sll` `srl` `sra` | 4 |
+| Immediate | `addi` `slti` `andi` `ori` `xori` | 4 |
+| Load | `lw` | 5 |
+| Store | `sw` | 4 |
+| Branch | `beq` `bne` | 4 |
+| Jump | `j` `jal` `jr` | 3 |
 
-### Assembler
-Use the tools in `assembler/` to compile assembly (`.s` or `.asm`) files into memory initialization files (`.mem` or `.hex`).
-```bash
-# Example usage (adjust based on actual script name)
-python assembler/assembler.py tests/example.s
+`addi` and `slti` sign-extend their immediate; `andi`, `ori` and `xori` zero-extend. There are no branch delay slots, overflow exceptions, unsigned variants, or byte and halfword accesses.
+
+```mermaid
+flowchart LR
+    IF[Fetch] --> ID[Decode]
+    ID --> EXR[Execute R] --> WBR[Write back]
+    ID --> EXI[Execute I] --> WBI[Write back]
+    ID --> ADDR[Address] --> RD[Memory read] --> WBM[Write back]
+    ADDR --> WR[Memory write]
+    ID --> TGT[Branch target] --> BR[Compare]
+    ID --> J[Jump / JAL / JR]
 ```
 
-### FPGA Synthesis
-The project relies on Xilinx Vivado for synthesis and implementation.
-1. Create a new project in Vivado.
-2. Add source files from `rtl/`.
-3. Add constraint files from `fpga/`.
-4. Run synthesis and implementation to generate the bitstream.
+## Run the tests
 
-## Notes
-Designed as a personal hardware project exploring computer architecture concepts.
+Needs Python 3 and [Icarus Verilog](https://steveicarus.github.io/iverilog/) 12 or later.
+
+```bash
+python3 tests/run_tests.py                 # programs plus 50 random programs
+python3 tests/run_tests.py --random 300    # longer run
+```
+
+Each program is assembled, run on the RTL and run on an instruction-level model in Python. The test passes only if all registers, all 1,024 words of data memory and the cycle count match. A 300-program run executes 40,410 random instructions covering the whole instruction set.
+
+Assemble a program on its own:
+
+```bash
+python3 tools/assembler.py programs/fibonacci.asm > fibonacci.mem
+```
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `rtl/cpu.sv` | Datapath |
+| `rtl/control_unit.sv` | Control FSM |
+| `rtl/alu.sv`, `reg_file.sv`, `reg_en.sv` | ALU, register file, enabled register |
+| `rtl/rw_ram.sv` | Memory model used in simulation |
+| `rtl/cpu.svh` | Opcode, function-code and ALU definitions |
+| `tools/assembler.py` | Two-pass assembler with labels |
+| `programs/` | Test programs: Fibonacci, recursive calls, immediates, R-type |
+| `tests/` | Test runner and reference model |
+| `tb/cpu_tb.sv` | Testbench |
+| `fpga/` | XEM7310 top level, clock divider, constraints and block RAM configuration |
+
+## Memory map
+
+| Region | Address | Size |
+| --- | --- | --- |
+| Data | `0x00000000` | 1,024 words |
+| Instructions | `0x00400000` | 512 words |
+
+The PC resets to `0x00400000`. On the FPGA both regions share one 1,536-word true dual-port block RAM: port A serves the CPU and port B lets the host load programs and read results over USB.
+
+## FPGA build
+
+1. In Vivado, create a project for the XC7A75T and add `rtl/` (except `rw_ram.sv`), `fpga/*.sv`, `fpga/XEM7310.xdc` and `fpga/ip/blk_mem_gen_0.xci`.
+2. Add Opal Kelly's FrontPanel HDL for the XEM7310. It comes with the FrontPanel SDK and is not included here.
+3. Set `cpu_top` as the top module and generate the bitstream.
+
+| FrontPanel endpoint | Use |
+| --- | --- |
+| WireIn `0x11`, bit 0 | Reset the clock divider |
+| WireIn `0x12`, bit 0 | CPU start / reset control |
+| TriggerIn `0x40`, bit 0 | Reset the host memory pointers |
+| PipeIn `0x80` / PipeOut `0xA0` | Load / read back memory |
+| WireOut `0x20` to `0x3F` | Registers `$0` to `$31` |
+
+## Credits
+
+The CS 1410 staff provided the lab specification and starter files, including the FrontPanel wrapper. The constraints are based on Opal Kelly's XEM7310 template.

@@ -1,42 +1,21 @@
-# Vivado and FPGA artifacts
+# Vivado output
 .Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+*.bit
+*.dcp
 *.jou
 *.log
-*.str
-*.dcp
-*.bit
-*.bin
-*.mcs
-.cache/
-.gen/
-.runs/
-.sim/
-xsim.dir/
-ip_user_files/
-*.ip_user_files
-*.pb
-*.wdb
-*.wlf
-*.fst
-*.vvp
-*.viv
-*.lxt
+*.xpr
 
-# Simulation artifacts
+# Simulation output
 *.vcd
+*.vvp
 
-# Python artifacts
+# Python
 __pycache__/
-*.pyc
-
-# IDE artifacts
-.vscode/
-.idea/
-*.swp
-*.swo
-*.bak
-Thumbs.db
-.DS_Store
-
-# User-specific
-test_access.txt
