@@ -22,17 +22,6 @@ Built by Dandi Desta for CS 1410 (Computing Hardware) at Harvard, Fall 2025.
 
 `addi` and `slti` sign-extend their immediate; `andi`, `ori` and `xori` zero-extend. There are no branch delay slots, overflow exceptions, unsigned variants, or byte and halfword accesses.
 
-```mermaid
-flowchart LR
-    IF[Fetch] --> ID[Decode]
-    ID --> EXR[Execute R] --> WBR[Write back]
-    ID --> EXI[Execute I] --> WBI[Write back]
-    ID --> ADDR[Address] --> RD[Memory read] --> WBM[Write back]
-    ADDR --> WR[Memory write]
-    ID --> TGT[Branch target] --> BR[Compare]
-    ID --> J[Jump / JAL / JR]
-```
-
 ## Run the tests
 
 Needs Python 3 and [Icarus Verilog](https://steveicarus.github.io/iverilog/) 12 or later.
