@@ -76,7 +76,3 @@ The PC resets to `0x00400000`. On the FPGA both regions share one 1,536-word tru
 | TriggerIn `0x40`, bit 0 | Reset the host memory pointers |
 | PipeIn `0x80` / PipeOut `0xA0` | Load / read back memory |
 | WireOut `0x20` to `0x3F` | Registers `$0` to `$31` |
-
-## Credits
-
-The CS 1410 staff provided the lab specification and starter files, including the FrontPanel wrapper. The constraints are based on Opal Kelly's XEM7310 template.
